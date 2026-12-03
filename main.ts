@@ -15,27 +15,14 @@ function readPrompt(): string {
       return fs.readFileSync(p, 'utf8');
     }
   }
-  const dir = INPUT_DIR;
-  try {
-    const entries = fs.readdirSync(dir);
-    if (entries.length > 0) {
-      const first = entries[0];
-      const full = path.join(dir, first);
-      if (fs.statSync(full).isFile()) {
-        return fs.readFileSync(full, 'utf8');
-      }
-    }
-  } catch {
-    // ignore
-  }
   return '';
 }
 
-function writeOutput(content: string): void {
+function writeOutput(text: string): void {
   if (!fs.existsSync(OUTPUT_DIR)) {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'result.txt'), content, 'utf8');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'winner.txt'), text + '\n', 'utf8');
 }
 
 function main(): void {
