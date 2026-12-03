@@ -18,11 +18,11 @@ function readPrompt(): string {
   return '';
 }
 
-function writeOutput(text: string): void {
+function writeOutput(content: string): void {
   if (!fs.existsSync(OUTPUT_DIR)) {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'winner.txt'), text, 'utf8');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'winner.txt'), content, 'utf8');
 }
 
 function main(): void {
